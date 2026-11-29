@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand board · App Interact2Hack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#050307;--sup:#16101F;--sel:#281A3D;--borde:#3A3048;--bctl:#8A7FA0;--tinta:#fff;--suave:#B8B2C4;--pri:#A46CFB;--sobre:#0B0612;--acc:#5CF000;--ok:#4ADE80;--okf:#0F2A1A;--err:#FF6B6B;--errf:#2B1214;--av:#FFB020;--avf:#2B2008;
+--d:'Big Shoulders Display','Arial Narrow',sans-serif;--b:'Sora','Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.6 var(--b)}
+.w{max-width:1000px;margin:0 auto;padding:32px 20px 64px}
+h1,h2,h3{font-family:var(--d);text-transform:uppercase;line-height:.95;margin:0}
+h1{font-size:clamp(48px,9vw,88px);font-weight:900}h2{font-size:36px;font-weight:900;margin:56px 0 8px;color:var(--pri)}h3{font-size:22px;font-weight:700;margin:24px 0 8px}
+p{margin:0 0 12px;max-width:68ch}.s{color:var(--suave);font-size:14px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.c{background:var(--sup);border:2px solid var(--borde);padding:12px}
+.sw{height:56px;margin-bottom:8px;border:2px solid var(--borde)}code{font-size:12px;color:var(--suave)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:2px solid var(--borde);padding:8px;text-align:left;vertical-align:top}th{color:var(--suave);font-weight:600}
+.wrap{overflow-x:auto}
+.bt{min-height:44px;padding:0 20px;font:600 16px var(--b);border:2px solid var(--pri);background:var(--pri);color:var(--sobre);cursor:pointer}
+.bt.s2{background:transparent;color:var(--pri)}.bt.t{border-color:transparent;background:transparent;color:var(--pri)}
+.f label{display:block;font-size:14px;color:var(--suave);margin-bottom:4px}.f input{width:100%;min-height:44px;background:var(--sup);border:2px solid var(--bctl);color:var(--tinta);padding:0 12px;font:400 16px var(--b)}
+.f .e{border-color:var(--err)}.f .m{color:var(--err);font-size:14px;margin-top:4px}
+.nav{display:flex;border-top:2px solid var(--borde);background:var(--sup)}.nav div{flex:1;min-height:44px;padding:8px 2px;text-align:center;font-size:12px;color:var(--suave);position:relative}.nav .on{color:var(--tinta);font-weight:600}.nav .on:before{content:"";position:absolute;top:4px;left:50%;width:6px;height:6px;margin-left:-3px;background:var(--acc);border-radius:50%}
+.act{display:flex;gap:12px;background:var(--sup);border:2px solid var(--borde);padding:12px;margin-bottom:8px}.act .h{font:700 26px/1 var(--d);min-width:60px}.act b{display:block}.act .l{font-size:14px;color:var(--suave)}
+.act.ahora{border-color:var(--acc)}.tag{display:inline-block;background:var(--acc);color:var(--sobre);font:600 12px var(--b);padding:0 8px;margin-bottom:4px}
+.rt{background:var(--sup);border:2px solid var(--borde);padding:12px;margin-bottom:8px}.cat{font:600 12px var(--b);color:var(--pri)}.rt .t{font:700 24px/1.1 var(--d);text-transform:uppercase}
+.an{background:var(--sup);border:2px solid var(--borde);padding:12px;margin-bottom:8px}.an.u{border-left:6px solid var(--acc)}
+.al{display:flex;gap:12px;background:var(--sup);border:2px solid var(--borde);padding:12px;align-items:center}.lg{width:56px;height:56px;background:#fff;color:#000;font:700 11px var(--b);display:flex;align-items:center;justify-content:center;text-align:center}
+.st{padding:12px;font-size:14px;margin-bottom:8px}.st.a{background:var(--avf);color:var(--av)}.st.r{background:var(--errf);color:var(--err)}.st.k{background:var(--okf);color:var(--ok)}
+.sk{height:16px;background:var(--borde);margin-bottom:8px;animation:p 1.4s infinite}@keyframes p{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+.ph{width:260px;height:520px;border:6px solid var(--borde);background:var(--fondo);display:flex;flex-direction:column;overflow:hidden;font-size:14px}.ph>.bd{flex:1;padding:16px;overflow:hidden}
+.phs{display:flex;gap:20px;flex-wrap:wrap}.nb{border:2px dashed var(--pri);color:var(--suave);padding:12px;text-align:center;font-size:13px}
+.ph h3{margin:0 0 12px;font-size:30px;color:var(--tinta)}
+.mp{position:relative;height:200px;background:var(--sup);border:2px solid var(--borde)}.mp i{position:absolute;width:32px;height:32px;background:var(--pri);color:var(--sobre);font:600 14px/32px var(--b);text-align:center;font-style:normal;border-radius:50%}
+.dont{border:2px solid var(--err);padding:12px}.do{border:2px solid var(--ok);padding:12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head><body><div class="w">
+<h1>Brand board<br>App Interact2Hack</h1>
+<p class="s">Sistema de diseño para personas. Hermano de <code>DESIGN.md</code>: los valores son los mismos. Los datos de ejemplo no son reales.</p>
+
+<h2>Marca</h2>
+<div class="g"><div class="c"><img src="marca/logo-i2h.png" alt="Logo Interact2Hack" style="max-width:100%;height:auto;display:block;margin-bottom:8px"><p class="s">Logo del cliente, sin modificar.</p></div>
+<div class="c"><img src="marca/nooby.png" alt="Nooby, la mascota" style="max-width:100%;height:auto;display:block" onerror="this.outerHTML='<div class=nb>Falta marca/nooby.png (mascota del cliente)</div>'"><p class="s" style="margin-top:8px">Nooby, tal como la entregó el cliente.</p></div></div>
+<table class="wrap"><tr><th>Regla</th><th>Logo</th><th>Nooby</th></tr><tr><td>Fondos permitidos</td><td>Fondo y superficie oscuros (<code>fondo</code>, <code>superficie</code>)</td><td>Fondo y superficie oscuros</td></tr><tr><td>Tamaño mínimo</td><td>Ancho 120</td><td>Alto 96, con 16 libres alrededor</td></tr><tr><td>Dónde</td><td>Splash y encabezado de registro</td><td>Splash y estados vacíos; nunca encima de información</td></tr><tr><td>No</td><td colspan="2">Recolorear, deformar, redibujar ni poner sobre lima o sobre fotos. Las poses o el modelo 3D propios respetan esencia, rasgos y colores (D20).</td></tr></table>
+
+<h2>Color</h2>
+<p>Un solo acento (lima) por pantalla: marca lo que pasa ahora o lo urgente. El morado es la acción. Contraste mínimo 4,5:1 en todo texto.</p>
+<div class="g">
+<div class="c"><div class="sw" style="background:#050307"></div><b>fondo</b><br><code>#050307</code><p class="s">Fondo de pantalla</p></div>
+<div class="c"><div class="sw" style="background:#16101F"></div><b>superficie</b><br><code>#16101F</code><p class="s">Tarjetas, campos, barra</p></div>
+<div class="c"><div class="sw" style="background:#281A3D"></div><b>seleccion</b><br><code>#281A3D</code><p class="s">Elemento seleccionado</p></div>
+<div class="c"><div class="sw" style="background:#3A3048"></div><b>borde</b><br><code>#3A3048</code><p class="s">Separadores</p></div>
+<div class="c"><div class="sw" style="background:#8A7FA0"></div><b>bordeControl</b><br><code>#8A7FA0</code><p class="s">Borde de campos</p></div>
+<div class="c"><div class="sw" style="background:#FFFFFF"></div><b>tinta</b><br><code>#FFFFFF</code><p class="s">Texto principal</p></div>
+<div class="c"><div class="sw" style="background:#B8B2C4"></div><b>tintaSuave</b><br><code>#B8B2C4</code><p class="s">Texto secundario</p></div>
+<div class="c"><div class="sw" style="background:#A46CFB"></div><b>primario</b><br><code>#A46CFB</code><p class="s">Acción, enlaces, categorías</p></div>
+<div class="c"><div class="sw" style="background:#0B0612"></div><b>sobrePrimario</b><br><code>#0B0612</code><p class="s">Texto sobre primario y acento</p></div>
+<div class="c"><div class="sw" style="background:#5CF000"></div><b>acento</b><br><code>#5CF000</code><p class="s">La señal: "Ahora", urgente</p></div>
+</div>
+<h3>Estado</h3>
+<div class="g"><div class="st k">✓ exito <code>#4ADE80</code> sobre <code>#0F2A1A</code></div><div class="st a">! aviso <code>#FFB020</code> sobre <code>#2B2008</code></div><div class="st r">✕ error <code>#FF6B6B</code> sobre <code>#2B1214</code></div></div>
+<h3>Contraste de cada texto sobre su fondo</h3>
+<div class="wrap"><table><tr><th>Texto</th><th>Fondo</th><th>Contraste</th></tr>
+<tr><td>tinta</td><td>fondo / superficie</td><td>20,5:1 / 18,6:1</td></tr><tr><td>tintaSuave</td><td>fondo / superficie</td><td>10,0:1 / 9,0:1</td></tr>
+<tr><td>primario</td><td>fondo / superficie / seleccion</td><td>6,0:1 / 5,4:1 / 4,7:1</td></tr><tr><td>sobrePrimario</td><td>primario</td><td>5,8:1</td></tr><tr><td>sobrePrimario</td><td>acento</td><td>13,3:1</td></tr>
+<tr><td>acento (borde, punto)</td><td>fondo</td><td>13,6:1</td></tr><tr><td>bordeControl</td><td>superficie</td><td>5,0:1</td></tr>
+<tr><td>exito / aviso / error</td><td>su fondo de estado</td><td>8,8:1 / 8,7:1 / 6,3:1</td></tr></table></div>
+
+<h2>Tipografía</h2>
+<p>Big Shoulders Display para títulos y horas, Sora para todo lo demás (fuentes del cliente, licencia SIL OFL).</p>
+<div class="wrap"><table><tr><th>Token</th><th>Tamaño / interlineado</th><th>Fuente y peso</th><th>Uso</th></tr>
+<tr><td>texto.titulo</td><td>32 / 32</td><td>Big Shoulders 900, mayúsculas</td><td>Título de pantalla, uno por pantalla</td></tr>
+<tr><td>texto.hora</td><td>26 / 26</td><td>Big Shoulders 700</td><td>Hora y datos clave</td></tr>
+<tr><td>texto.subtitulo</td><td>22 / 24</td><td>Big Shoulders 700, mayúsculas</td><td>Título de tarjeta</td></tr>
+<tr><td>texto.cuerpo</td><td>16 / 24</td><td>Sora 400</td><td>Texto general y campos</td></tr>
+<tr><td>texto.etiqueta</td><td>12 / 16</td><td>Sora 600</td><td>Categorías y marcas</td></tr>
+<tr><td>texto.nota</td><td>14 / 20</td><td>Sora 400</td><td>Lugar y ayudas</td></tr></table></div>
+
+<h2>Espacio y forma</h2>
+<p><b>Espacio</b> (base 4): xs 4 · s 8 · m 12 · l 16 · xl 24 · xxl 32. Margen lateral l (16); relleno de tarjeta m (12); entre tarjetas s (8).<br>
+<b>Radio:</b> 0 en botones y tarjetas (regla del cliente); círculo solo en puntos del mapa y en el punto de la barra.<br>
+<b>Toque:</b> alto mínimo 44 en botones, campos, pestañas y filas tocables. Bordes de 2, sin sombras.</p>
+
+<h2>Componentes</h2>
+<h3>Botón</h3><p><button class="bt">Entrar</button> <button class="bt s2">Ver mapa</button> <button class="bt t">Más tarde</button></p>
+<h3>Campo de texto</h3><div class="g"><div class="f"><label for="n">Nombre</label><input id="n" value="Ana Torres"></div><div class="f"><label for="c">Correo</label><input id="c" class="e" value="ana@"><div class="m">✕ Escribe un correo completo, como nombre@correo.com.</div></div></div>
+<h3>Navegación principal</h3><div class="nav" style="max-width:360px"><div class="on">Agenda</div><div>Retos</div><div>Mapa</div><div>Anuncios</div><div>Aliados</div></div>
+<h3>Tarjeta de actividad</h3><div style="max-width:360px"><div class="act ahora"><div class="h">09:00</div><div><span class="tag">● AHORA</span><b>Apertura</b><span class="l">Calderón de la Barca</span></div></div><div class="act"><div class="h">11:00</div><div><b>Charla de auspiciante</b><span class="l">Salón Azul</span></div></div></div>
+<h3>Tarjeta de reto</h3><div style="max-width:360px"><div class="rt"><span class="cat">VIDEOJUEGOS</span><div class="t">Reto 1</div><span class="s">Los detalles se revelan en el evento.</span></div></div>
+<h3>Anuncio</h3><div style="max-width:360px"><div class="an u"><span class="tag">! URGENTE</span><b style="display:block">Cambio de salón</b><span class="s">La charla de las 15:00 pasa al Salón Azul.</span></div><div class="an"><b style="display:block">Almuerzo disponible</b><span class="s">Patio interno del Davinci, hasta las 14:00.</span></div></div>
+<h3>Tarjeta de auspiciante y de mentor</h3><div class="g"><div class="al"><div class="lg">LOGO</div><div><b>Auspiciante</b><br><span class="s">Descripción y video de la marca</span></div></div><div class="al"><div class="lg">FOTO</div><div><b>Nombre del mentor</b><br><span class="s">Especialidad · Salón Azul</span></div></div></div>
+<h3>Estados</h3><div class="g"><div><div class="sk"></div><div class="sk" style="width:70%"></div><p class="s">Cargando</p></div><div class="c"><div class="nb">Nooby 96</div><p style="margin-top:8px">Todavía no hay anuncios. Te avisamos si pasa algo.</p></div><div class="c"><div class="st r">✕ No pudimos cargar la agenda. Revisa tu conexión.</div><button class="bt s2">Reintentar</button></div></div>
+
+<h2>Pantallas de ejemplo</h2>
+<div class="phs">
+<div class="ph"><div class="bd" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px"><img src="marca/logo-i2h.png" alt="Logo" width="150" style="max-width:100%;height:auto"><div class="nb">Nooby</div></div></div>
+<div class="ph"><div class="bd"><h3>Agenda</h3><div class="act ahora"><div class="h">09:00</div><div><span class="tag">● AHORA</span><b>Apertura</b><span class="l">Calderón de la Barca</span></div></div><div class="act"><div class="h">11:00</div><div><b>Charla</b><span class="l">Salón Azul</span></div></div><div class="act"><div class="h">13:00</div><div><b>Almuerzo</b><span class="l">Patio del Davinci</span></div></div></div><div class="nav"><div class="on">Agenda</div><div>Retos</div><div>Mapa</div><div>Avisos</div><div>Aliados</div></div></div>
+<div class="ph"><div class="bd"><h3>Mapa</h3><div class="mp"><i style="left:20px;top:20px">1</i><i style="left:120px;top:60px">2</i><i style="left:60px;top:130px">3</i><i style="left:170px;top:140px">4</i><i style="left:200px;top:20px">5</i></div><p class="s" style="margin-top:8px">1 Casa Blanca · 2 Salón Azul · 3 Patio del Davinci · 4 Calderón de la Barca · 5 Shakespeare</p></div><div class="nav"><div>Agenda</div><div>Retos</div><div class="on">Mapa</div><div>Avisos</div><div>Aliados</div></div></div>
+</div>
+
+<h2>Referencias</h2>
+<div class="g"><div class="c"><div class="nb">referencias/tablero-aeropuerto.jpg</div><p class="s" style="margin-top:8px">Tablero de salidas (no es app): hora grande y estado al lado.</p></div><div class="c"><div class="nb">referencias/linear-movil.png</div><p class="s" style="margin-top:8px">Linear móvil: oscuro, un acento, bordes finos.</p></div><div class="c"><div class="nb">referencias/luma-agenda.png</div><p class="s" style="margin-top:8px">Luma: lista por día y navegación corta.</p></div></div>
+
+<h2>Voz</h2>
+<p>Tuteo, frases cortas y el verbo primero. Un error dice qué pasó y qué hacer. Los vacíos invitan a actuar.</p>
+<div class="g"><div class="do"><b>Sí</b><p>Busca el Salón Azul en el mapa.<br>Todavía no hay anuncios. Te avisamos si pasa algo.</p></div><div class="dont"><b>No</b><p>¡Oops! Algo salió mal.<br>Te invitamos a vivir una experiencia única.</p></div></div>
+</div></body></html>
