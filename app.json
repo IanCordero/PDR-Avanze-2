@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Interact2Hack",
+    "slug": "interact2hack",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
