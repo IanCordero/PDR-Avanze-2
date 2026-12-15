@@ -3,8 +3,14 @@ import { ActivityIndicator, Image, Pressable, StyleSheet, Text, TextInput, View 
 import { borde, colores, espacio, medidas, radio, texto, toque } from './tema';
 
 const logo = require('../assets/logo-i2h.png');
-const recursosMascota = require.context('../assets', false, /^\.\/nooby\.png$/);
-const nooby = recursosMascota.keys().length ? recursosMascota('./nooby.png') : null;
+const logoGrande = require('../assets/logo-i2h-3d.png');
+const logoUsfq = require('../assets/usfq.png');
+const poses = {
+  hola: require('../assets/nooby-hola.png'),
+  arcade: require('../assets/nooby-arcade.png'),
+  fuego: require('../assets/nooby-fuego.png'),
+};
+const descripcionPoses = { hola: 'Nooby con un control de videojuegos', arcade: 'Nooby en una máquina arcade', fuego: 'Nooby en llamas' };
 
 export function Texto({ tipo = 'cuerpo', color = colores.tinta, style, ...props }) {
   return <Text style={[texto[tipo], { color }, style]} {...props} />;
@@ -15,7 +21,7 @@ export function Logo({ ancho = medidas.logoMinimo }) {
     <Image
       source={logo}
       resizeMode="contain"
-      style={{ width: ancho, aspectRatio: 560 / 264 }}
+      style={{ width: ancho, height: ancho * 264 / 560 }}
       accessible
       accessibilityRole="image"
       accessibilityLabel="Interact2Hack"
@@ -23,20 +29,43 @@ export function Logo({ ancho = medidas.logoMinimo }) {
   );
 }
 
-export function Nooby() {
-  if (nooby) {
-    return (
-      <Image
-        source={nooby}
-        resizeMode="contain"
-        style={s.mascota}
-        accessible
-        accessibilityRole="image"
-        accessibilityLabel="Nooby"
-      />
-    );
-  }
-  return <View style={[s.mascota, s.marcadorMascota]}><Texto tipo="etiqueta">Nooby</Texto></View>;
+export function LogoGrande({ ancho = medidas.logoSplash }) {
+  return (
+    <Image
+      source={logoGrande}
+      resizeMode="contain"
+      style={{ width: ancho, height: ancho * 445 / 932 }}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel="Interact2Hack"
+    />
+  );
+}
+
+export function LogoUsfq({ ancho = 120 }) {
+  return (
+    <Image
+      source={logoUsfq}
+      resizeMode="contain"
+      style={{ width: ancho, height: ancho * 436 / 1080 }}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel="Universidad San Francisco de Quito"
+    />
+  );
+}
+
+export function Nooby({ pose = 'hola', tamano = medidas.nooby }) {
+  return (
+    <Image
+      source={poses[pose]}
+      resizeMode="contain"
+      style={{ width: tamano, height: tamano }}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={descripcionPoses[pose]}
+    />
+  );
 }
 
 export function Boton({
@@ -126,14 +155,16 @@ export function BotonPerfil({ iniciales, alPresionar }) {
   );
 }
 
-export function TarjetaActividad({ hora, titulo, lugar, estado }) {
+export function TarjetaActividad({ hora, fecha, titulo, lugar, estado }) {
   const ahora = estado === 'ahora';
   const pasada = estado === 'pasada';
   const color = pasada ? colores.tintaSuave : colores.tinta;
   return (
     <View style={[s.tarjeta, s.actividad, ahora && s.ahora]}>
-      <Texto tipo="hora" color={color}>{hora}</Texto>
+      <Texto tipo="hora" color={color}>{hora || "—"}</Texto>
       <View style={s.detalleActividad}>
+        {fecha && <Texto tipo="etiqueta" color={colores.primario}>{fecha.split("-").reverse().join("/")}</Texto>}
+        {!hora && <Texto tipo="nota" color={colores.tintaSuave}>Horario por confirmar</Texto>}
         {ahora && <Texto tipo="etiqueta" color={colores.sobrePrimario} style={[s.marca, s.marcaLima]}>● AHORA</Texto>}
         {pasada && <Texto tipo="etiqueta" color={colores.tintaSuave}>ACTIVIDAD PASADA</Texto>}
         <Texto tipo="subtitulo" color={color}>{titulo}</Texto>
@@ -143,11 +174,12 @@ export function TarjetaActividad({ hora, titulo, lugar, estado }) {
   );
 }
 
-export function TarjetaReto({ categoria, titulo, descripcion }) {
+export function TarjetaReto({ categoria, titulo, descripcion, resumen }) {
   return (
     <View style={s.tarjeta}>
       <Texto tipo="etiqueta" color={colores.primario}>{categoria}</Texto>
       <Texto tipo="subtitulo">{titulo}</Texto>
+      {resumen && <Texto>{resumen}</Texto>}
       {descripcion ? <Texto>{descripcion}</Texto> : (
         <Texto tipo="nota" color={colores.tintaSuave}>Los detalles se revelan en el evento.</Texto>
       )}
@@ -155,7 +187,7 @@ export function TarjetaReto({ categoria, titulo, descripcion }) {
   );
 }
 
-export function TarjetaAnuncio({ titulo, mensaje, hora, urgente, principal, imagen }) {
+export function TarjetaAnuncio({ titulo, mensaje, hora, urgente, principal, imagen, lugar }) {
   return (
     <View style={[
       s.tarjeta, urgente && s.urgente,
@@ -171,6 +203,7 @@ export function TarjetaAnuncio({ titulo, mensaje, hora, urgente, principal, imag
       </View>
       <Texto tipo="subtitulo">{titulo}</Texto>
       <Texto>{mensaje}</Texto>
+      {lugar && <Texto tipo="nota" color={colores.tintaSuave}>Lugar: {lugar}</Texto>}
       {imagen && <Image source={imagen} style={s.imagenAviso} resizeMode="contain" accessibilityIgnoresInvertColors />}
     </View>
   );
@@ -195,16 +228,18 @@ export function TarjetaAliado({ nombre, detalle, especialidad, zona, imagen, alA
   );
 }
 
-export function PuntoMapa({ lugar, seleccionado, alElegir }) {
+export function PuntoMapa({ lugar, estado = 'normal', seleccionado, alElegir }) {
+  const fondo = estado === 'ahora' ? colores.acento : estado === 'aviso' ? colores.aviso : colores.primario;
+  const nota = estado === 'ahora' ? '. Actividad en curso' : estado === 'aviso' ? '. Aviso urgente' : '';
   return (
     <Pressable
       style={[s.puntoMapa, { left: lugar.x, top: lugar.y }]}
       accessibilityRole="button"
-      accessibilityLabel={`Punto ${lugar.numero}. ${lugar.nombre}`}
+      accessibilityLabel={`Punto ${lugar.numero}. ${lugar.nombre}${nota}`}
       accessibilityState={{ selected: seleccionado }}
       onPress={alElegir}
     >
-      <View style={[s.numeroMapa, seleccionado && s.numeroSeleccionado]}>
+      <View style={[s.numeroMapa, { backgroundColor: fondo }, seleccionado && s.numeroSeleccionado]}>
         <Texto tipo="etiqueta" color={colores.sobrePrimario}>{lugar.numero}</Texto>
       </View>
     </Pressable>
@@ -229,10 +264,10 @@ export function AvisoConexion({ hora }) {
   return <MensajeEstado tipo="aviso" mensaje={hora ? `Sin conexión · datos de las ${hora}` : 'Sin conexión. Revisa tu red.'} />;
 }
 
-export function EstadoPantalla({ tipo, mensaje, accion }) {
+export function EstadoPantalla({ tipo, mensaje, accion, pose = 'hola' }) {
   return (
     <View style={s.estadoPantalla}>
-      {tipo === 'vacio' && <Nooby />}
+      {tipo === 'vacio' && <Nooby pose={pose} tamano={medidas.noobyMedio} />}
       {tipo === 'cargando' && (
         <View style={s.cargando} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           <View style={s.bloqueCarga} />
@@ -310,9 +345,9 @@ const s = StyleSheet.create({
   numeroMapa: {
     width: medidas.punto, height: medidas.punto, borderRadius: radio.circulo,
     alignItems: 'center', justifyContent: 'center', backgroundColor: colores.primario,
-    borderWidth: borde.normal, borderColor: 'transparent',
+    borderWidth: borde.normal, borderColor: colores.sobrePrimario,
   },
-  numeroSeleccionado: { borderColor: colores.tinta },
+  numeroSeleccionado: { borderWidth: 4 },
   mensaje: { padding: espacio.m },
   estadoPantalla: { alignItems: 'center', gap: espacio.l, paddingVertical: espacio.xl },
   cargando: { width: '100%', gap: espacio.s },

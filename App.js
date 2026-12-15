@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { BackHandler, StatusBar, StyleSheet, View } from 'react-native';
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { BarraPestanas, BotonPerfil, EstadoPantalla, Logo } from './src/componentes';
+import { AvisoConexion, BarraPestanas, BotonPerfil, EstadoPantalla, Logo } from './src/componentes';
 import { DatosProvider, useDatos } from './src/datos';
-import { Admin, Agenda, Aliados, Avisos, Mapa, Perfil, Registro, Retos, Splash } from './src/pantallas';
-import { borde, colores, espacio, tiempos } from './src/tema';
+import { Admin, Agenda, Aliados, Avisos, ContextoEncabezado, Mapa, Perfil, Registro, Retos, Splash } from './src/pantallas';
+import { colores, tiempos } from './src/tema';
+import NoobyChat from './src/NoobyChat';
 
 const fuentes = {
   BigShouldersDisplay_900Black: require('@expo-google-fonts/big-shoulders-display/BigShouldersDisplay_900Black.ttf'),
@@ -29,7 +30,7 @@ function Navegacion() {
 }
 
 function Aplicacion() {
-  const { sesion, agenda, ahoraId, avisos, registrarVista } = useDatos();
+  const { sesion, agenda, ahoraId, avisos, registrarVista, errorRed } = useDatos();
   const [pestana, setPestana] = useState('agenda');
   const [perfil, setPerfil] = useState(false);
   const [ficha, setFicha] = useState(null);
@@ -73,13 +74,18 @@ function Aplicacion() {
     contenido = <Seccion />;
   }
 
+  const encabezado = (
+    <View style={s.encabezado}>
+      <Logo />
+      <BotonPerfil iniciales={iniciales} alPresionar={() => setPerfil(true)} />
+    </View>
+  );
+
   return (
     <>
-      <View style={s.encabezado}>
-        <Logo />
-        <BotonPerfil iniciales={iniciales} alPresionar={() => setPerfil(true)} />
-      </View>
-      {contenido}
+      {errorRed ? <AvisoConexion /> : null}
+      <ContextoEncabezado.Provider value={encabezado}>{contenido}</ContextoEncabezado.Provider>
+      {!perfil && pestana !== 'admin' && <NoobyChat />}
       <BarraPestanas pestanas={pestanas} activa={activa} alElegir={elegir} acentoEnContenido={acentoEnContenido} />
     </>
   );
@@ -117,9 +123,5 @@ export default function App() {
 
 const s = StyleSheet.create({
   fondo: { flex: 1, backgroundColor: colores.fondo },
-  encabezado: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingHorizontal: espacio.l, paddingVertical: espacio.xs,
-    borderBottomWidth: borde.normal, borderColor: colores.borde,
-  },
+  encabezado: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

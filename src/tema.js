@@ -24,9 +24,11 @@ export const toque = { minimo: 44 };
 export const medidas = {
   logoMinimo: 120,
   logoSplash: 216,
-  logoRegistro: 160,
+  logoRegistro: 240,
   nooby: 96,
-  punto: 32,
+  noobyMedio: 120,
+  noobyGrande: 168,
+  punto: 24,
   mapa: 276,
   fichaMarca: 56,
   anchoContenido: 640,
