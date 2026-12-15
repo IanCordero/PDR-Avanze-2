@@ -26,7 +26,7 @@ Abre `docs/diseno/brand-board.html` con doble clic en cualquier navegador. Carga
 
 ## Conexión y compilación
 
-Lee [la guía de Firebase y Android](docs/FIREBASE.md) para crear el proyecto, habilitar las cuentas, asignar el administrador y generar el APK. Las [especificaciones originales](docs/SPECS.md) describen el alcance esperado.
+Lee [la guía de Firebase y Android](docs/FIREBASE.md) para revisar la conexión, asignar el administrador y generar el APK. Las [especificaciones originales](docs/SPECS.md) describen el alcance esperado.
 
 Nooby usa reglas locales y los datos publicados en Firestore. Al cambiar el contenido se vuelven a calcular las respuestas visibles. La conversación se mantiene en memoria. El panel administrativo se abre manteniendo presionado el logo durante 1,5 segundos.
 

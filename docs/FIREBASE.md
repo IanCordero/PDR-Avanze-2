@@ -1,13 +1,13 @@
-# Interact2Hack · De cero al primer APK
+# Interact2Hack · Conexión del evento
 
-## 1. Crear Firebase
+## 1. Proyecto configurado
 
-1. Abre [Firebase Console](https://console.firebase.google.com/) con la cuenta Google responsable del evento. Crea un proyecto llamado Interact2Hack 2027. El ID único lo asigna Firebase. Google Analytics es opcional.
-2. En la vista general, pulsa **Agregar app → Web** (icono de código). Regístrala como Interact2Hack Expo. Deja Hosting desactivado. Esta app de Android usa el SDK JavaScript, por eso se elige Web.
-3. Guarda el bloque firebaseConfig que aparece. También se encuentra en Configuración del proyecto → General → Tus apps → Web → Configuración.
-4. En Compilación → Authentication → Comenzar → Método de acceso activa **Correo electrónico y contraseña**. No hace falta acceso anónimo.
-5. En Firestore Database crea la base **(default)** en modo Producción, edición Standard. Revisa la región antes de confirmar. Para este proyecto usa una base nueva y vacía.
-6. En Firestore → Reglas reemplaza el borrador de la base nueva por todo el contenido de [firestore.rules](../firestore.rules) y pulsa **Publicar**. Si reutilizas un proyecto, revisa las reglas existentes antes de sustituirlas.
+- Proyecto [Interact2Hack 2027](https://console.firebase.google.com/project/interact2hack-2027-5227c/overview), plan Spark.
+- Aplicación web Interact2Hack Expo para el SDK JavaScript.
+- Authentication con correo y contraseña habilitado.
+- Firestore Standard, base (default) en southamerica-west1 (Santiago). Reglas publicadas desde firestore.rules.
+
+El ZIP incluye .env con la configuración pública. No lo sustituyas por .env.example. Si trabajas desde Git, recupera .env del ZIP y colócalo en la raíz junto a package.json.
 
 ## 2. Conectar tu administrador
 
@@ -18,14 +18,13 @@
 
 ## 3. Configurar Visual Studio Code en Windows
 
-Abre la carpeta que contiene package.json con Node 24 instalado. En PowerShell ejecuta una sola vez en la copia nueva
+Abre la carpeta que contiene package.json con Node 24 instalado. En PowerShell ejecuta
 
 ```powershell
 npm ci
-Copy-Item .env.example .env
 ```
 
-Completa .env con los valores de la app Web, sin comas ni llaves.
+Solo si pierdes .env, copia .env.example como .env y usa Configuración del proyecto → Tus apps → Interact2Hack Expo para recuperar estos valores.
 
 | Variable | Valor de firebaseConfig |
 | --- | --- |
